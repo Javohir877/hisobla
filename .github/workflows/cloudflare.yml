@@ -1,0 +1,53 @@
+name: Sayt (Cloudflare Pages)
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["android/**", "**.md"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: b420ee54e71f1f6e58a27108d2a2a47e
+    steps:
+      - name: Kalit borligini tekshirish
+        id: token
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "CLOUDFLARE_API_TOKEN sozlanmagan — Cloudflare'ga joylash o'tkazib yuborildi."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - if: steps.token.outputs.ok == 'true'
+        uses: actions/checkout@v5
+
+      - if: steps.token.outputs.ok == 'true'
+        uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Yig'ish va testlar
+        if: steps.token.outputs.ok == 'true'
+        run: |
+          npm ci
+          npm test
+          npm run build
+
+      - name: Cloudflare Pages'ga joylash
+        if: steps.token.outputs.ok == 'true'
+        env:
+          WRANGLER_HIDE_BANNER: "true"
+        run: npx --yes wrangler@4 pages deploy dist --project-name hisobla --branch main --commit-hash "$GITHUB_SHA"
