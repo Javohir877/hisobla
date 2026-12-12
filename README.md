@@ -9,15 +9,19 @@ Ilmiy kalkulyator, **kasrlar bosqichma-bosqich yechim bilan**, o'lchov konvertor
 ## Imkoniyatlar
 - Kasrlar aniq hisoblanadi (BigInt): `1/2 + 1/3 = 5/6`, `0,1 + 0,2 = 0,3`, davriy kasrlar `0,(3)`
 - Kasrlar bo'limi: amallar, qisqartirish (EKUB, Yevklid), o'nli ⇄ oddiy, taqqoslash va mashq
-- 10 ta rang mavzusi, telefonga moslashgan, internetsiz ishlaydi
+- Moliya: kredit (annuitet/differensial, jadval, muddatidan oldin to'lash), depozit, valyuta kurslari (cbu.uz API),
+  ish haqi (JShDS, INPS, ijtimoiy soliq), QQS / aylanma / foyda solig'i, soliq kalendari, kredit scoring (demo), moliyaviy tahlil
+- 10 ta rang mavzusi, telefonga moslashgan, internetsiz ishlaydi (valyuta kurslaridan tashqari)
 
 ## Tuzilishi (React + Vite)
 ```
 src/
   main.jsx, App.jsx        — kirish nuqtasi, navigatsiya, umumiy holat
   context.js               — sahifalar ro'yxati va umumiy kontekst
-  pages/                   — Home, Calculator, Fractions, Tools (Konvertor, Foiz, BMI, Kredit), Settings
+  pages/                   — Home, Calculator, Fractions, Roots, Tools (Konvertor, Foiz, BMI), Settings
+  pages/finance/           — Kredit, Depozit, Valyuta, Ish haqi, Soliqlar, Soliq kalendari, Scoring, Tahlil
   components/              — Layout (yon menyu, panellar), Sheet, ThemeGrid, FractionInput, UpdateNotice
+  lib/finance.js           — moliyaviy hisoblar va soliq stavkalari (tests/finance.test.js)
   lib/math-core.js         — aniq kasr arifmetikasi va ifoda tahlili (React'dan mustaqil)
   lib/fractions.jsx        — kasr yechimlari qadamlari
   styles/app.css           — barcha ko'rinish, mavzular va animatsiyalar

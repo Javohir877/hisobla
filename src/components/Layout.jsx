@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useApp, IS_APP, PAGES, SUB_PAGES, APK_URL } from "../context.js";
+import { useApp, IS_APP, PAGES, SUB_PAGES, FINANCE_PAGES, APK_URL } from "../context.js";
 import { read, write, KEYS } from "../lib/storage.js";
 import Emoji from "./Emoji.jsx";
 
@@ -16,6 +16,13 @@ export const ICONS = {
   percent: <><path d="M18 6 6 18" /><circle cx="7.5" cy="7.5" r="2.5" /><circle cx="16.5" cy="16.5" r="2.5" /></>,
   bmi: <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" />,
   loan: <><rect x="3.5" y="6" width="17" height="12" rx="2.5" /><path d="M3.5 10h17M7 14.5h4" /></>,
+  deposit: <><path d="M4 20h16M5 17V10M9.5 17V10M14.5 17V10M19 17V10M3.5 8 12 3.5 20.5 8Z" /></>,
+  currency: <><circle cx="12" cy="12" r="8.5" /><path d="M14.8 9.2c-.5-.9-1.6-1.4-2.8-1.4-1.6 0-2.8.8-2.8 2s1.2 1.7 2.8 2.1 2.8.9 2.8 2.1-1.2 2.1-2.8 2.1c-1.3 0-2.4-.6-2.9-1.5M12 6v1.8M12 16.2V18" /></>,
+  salary: <><rect x="3.5" y="7" width="17" height="12" rx="2.5" /><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3.5 12.5h17" /></>,
+  taxes: <><path d="M7 3.5h7.5L19 8v12.5H7z" /><path d="M14.5 3.5V8H19M10 16l5-5" /><circle cx="10.5" cy="11.5" r=".9" /><circle cx="14.5" cy="15.5" r=".9" /></>,
+  taxcal: <><rect x="4" y="5" width="16" height="15.5" rx="2.5" /><path d="M4 10h16M8.5 3v4M15.5 3v4M8.5 14h3" /></>,
+  scoring: <><path d="M4.5 16a7.5 7.5 0 1 1 15 0" /><path d="M12 16l3.5-4.5M4.5 20h15" /></>,
+  analysis: <><path d="M4 20V4M4 20h16" /><path d="M8 16v-4M12 16V8M16 16v-6" /></>,
   settings: <><circle cx="12" cy="12" r="3" /><circle cx="12" cy="12" r="7.2" /><path d="M12 2.8v2.4M12 18.8v2.4M4.2 7.5l2.1 1.2M17.7 15.3l2.1 1.2M4.2 16.5l2.1-1.2M17.7 8.7l2.1-1.2" /></>
 };
 export const Icon = ({ name, size }) => <Svg size={size}>{ICONS[name]}</Svg>;
@@ -33,7 +40,7 @@ export function Speaker({ level = 2, size = 18 }) {
 }
 
 /* ---------- Sayt: yon menyu ---------- */
-const SITE_NAV = ["calculator", "fractions", "roots", "converter", "percent", "bmi", "loan"];
+const SITE_NAV = ["calculator", "fractions", "roots", "converter", "percent", "bmi"];
 
 export function Sidebar() {
   const { page, navigate } = useApp();
@@ -46,6 +53,16 @@ export function Sidebar() {
       <div className="sidebar-caption">ASOSIY</div>
       <nav className="tool-nav" aria-label="Kalkulyator turlari">
         {SITE_NAV.map(key => (
+          <button key={key} type="button" className={`nav-item${page === key ? " active" : ""}`}
+            aria-current={page === key ? "page" : undefined} onClick={() => navigate(key)}>
+            <span className="nav-icon"><Icon name={key} /></span>
+            <span>{PAGES[key].title}</span>
+          </button>
+        ))}
+      </nav>
+      <div className="sidebar-caption">MOLIYA</div>
+      <nav className="tool-nav" aria-label="Moliyaviy vositalar">
+        {FINANCE_PAGES.map(key => (
           <button key={key} type="button" className={`nav-item${page === key ? " active" : ""}`}
             aria-current={page === key ? "page" : undefined} onClick={() => navigate(key)}>
             <span className="nav-icon"><Icon name={key} /></span>

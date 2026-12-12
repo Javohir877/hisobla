@@ -12,9 +12,33 @@ const TOOLS = [
   ["roots", "Ildizlar", "√ aniq javob", "#6366f1"],
   ["converter", "Konvertor", "8 xil birlik", "#0ea5c6"],
   ["percent", "Foiz", "4 xil hisob", "#f59e0b"],
-  ["bmi", "BMI", "Tana massasi", "#ec4899"],
-  ["loan", "Kredit", "Oylik to'lov", "#10b981"]
+  ["bmi", "BMI", "Tana massasi", "#ec4899"]
 ];
+
+const FINANCE = [
+  ["loan", "Kredit", "Annuitet / differensial", "#10b981"],
+  ["deposit", "Depozit", "Murakkab foiz", "#0d9488"],
+  ["currency", "Valyuta", "MB kurslari", "#2563eb"],
+  ["salary", "Ish haqi", "Qo'lga tegadigan", "#7c3aed"],
+  ["taxes", "Soliqlar", "QQS, aylanma, foyda", "#dc2626"],
+  ["taxcal", "Soliq kalendari", "Muddatlar", "#ea580c"],
+  ["scoring", "Scoring", "Kredit bahosi (demo)", "#0891b2"],
+  ["analysis", "Moliyaviy tahlil", "Koeffitsientlar", "#4f46e5"]
+];
+
+function TileGrid({ items, offset = 0, wide = [], navigate }) {
+  return (
+    <div className="tool-grid">
+      {items.map(([page, name, hint, color], i) => (
+        <button key={page} type="button" className={`tool-tile${wide.includes(i) ? " wide" : ""}`} style={{ "--tile": color, "--i": i + offset }} onClick={() => navigate(page)}>
+          <span className="tile-icon"><Icon name={page} /></span>
+          <strong>{name}</strong>
+          <small>{hint}</small>
+        </button>
+      ))}
+    </div>
+  );
+}
 
 function greeting() {
   const h = new Date().getHours();
@@ -53,15 +77,10 @@ export default function Home() {
       </section>
 
       <h3 className="home-title">Vositalar</h3>
-      <div className="tool-grid">
-        {TOOLS.map(([page, name, hint, color], i) => (
-          <button key={page} type="button" className="tool-tile" style={{ "--tile": color, "--i": i }} onClick={() => navigate(page)}>
-            <span className="tile-icon"><Icon name={page} /></span>
-            <strong>{name}</strong>
-            <small>{hint}</small>
-          </button>
-        ))}
-      </div>
+      <TileGrid items={TOOLS} navigate={navigate} />
+
+      <h3 className="home-title">Moliya</h3>
+      <TileGrid items={FINANCE} offset={TOOLS.length} wide={[0, FINANCE.length - 1]} navigate={navigate} />
 
       <button type="button" className="practice-cta" onClick={() => { setFractionTab("practice"); navigate("fractions"); }}>
         <span className="cta-icon"><Emoji name="target" size="28px" /></span>

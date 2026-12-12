@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import M from "../lib/math-core.js";
 
 /* "12 500,5" yoki "12500.5" → 12500.5; noto'g'ri bo'lsa NaN */
@@ -199,70 +199,6 @@ export function Bmi() {
             <span style={{ width: "16.7%" }}>Ortiqcha</span><span style={{ width: "33.3%" }}>Semizlik</span>
           </div>
           <div className="result-note">Bo'yingiz uchun me'yoriy vazn: <b>{fmt(18.5 * m * m, 1)} – {fmt(24.9 * m * m, 1)} kg</b>. BMI taxminiy ko'rsatkich bo'lib, tashxis hisoblanmaydi.</div>
-        </>}
-      </div>
-    </Card>
-  );
-}
-
-/* =================== KREDIT =================== */
-function schedule(amount, annualRate, months, method) {
-  const r = annualRate / 1200;
-  const annuity = r === 0 ? amount / months : amount * r / (1 - (1 + r) ** -months);
-  const rows = [];
-  let balance = amount, total = 0;
-  for (let m = 1; m <= months; m++) {
-    const interest = balance * r;
-    const principal = method === "annuity" ? (m === months ? balance : annuity - interest) : amount / months;
-    balance = Math.max(0, balance - principal);
-    total += principal + interest;
-    rows.push([m, principal + interest, principal, interest, balance]);
-  }
-  return { annuity, rows, total };
-}
-
-export function Loan() {
-  const [amount, setAmount] = useState("");
-  const [rate, setRate] = useState("");
-  const [months, setMonths] = useState("");
-  const [method, setMethod] = useState("annuity");
-  const A = parseNum(amount), R = parseNum(rate), N = parseNum(months);
-  const valid = A > 0 && R >= 0 && R <= 1000 && Number.isInteger(N) && N >= 1 && N <= 600;
-  const plan = useMemo(() => (valid ? schedule(A, R, N, method) : null), [valid, A, R, N, method]);
-  const money = x => M.formatFloat(Math.round(x), 0);
-
-  return (
-    <Card title="Kredit to'lovini hisoblash" label="Annuitet / differensial"
-      intro="Kredit summasi, yillik foiz stavkasi va muddatni kiriting. Summani bo'shliq bilan yozish mumkin: 50 000 000.">
-      <div className="form-grid four">
-        <NumberField id="loan-amount" label="Kredit summasi" unit="so'm" placeholder="50 000 000" value={amount} onChange={setAmount} />
-        <NumberField id="loan-rate" label="Yillik foiz stavkasi" unit="%" placeholder="24" value={rate} onChange={setRate} />
-        <NumberField id="loan-months" label="Muddat" unit="oy" placeholder="36" value={months} onChange={setMonths} numeric />
-        <div className="field">
-          <label htmlFor="loan-method">To'lov usuli</label>
-          <select id="loan-method" value={method} onChange={event => setMethod(event.target.value)}>
-            <option value="annuity">Annuitet (teng to'lov)</option>
-            <option value="diff">Differensial (kamayuvchi)</option>
-          </select>
-        </div>
-      </div>
-      <div className="result-panel" aria-live="polite">
-        {!plan ? <div className="result-note">Summani, foiz stavkasini (0–1000%) va muddatni (1–600 oy, butun son) kiriting.</div> : <>
-          {method === "annuity"
-            ? <><div className="result-label">OYLIK TO'LOV</div><div className="result-value">{money(plan.annuity)} so'm</div></>
-            : <><div className="result-label">BIRINCHI / OXIRGI OY TO'LOVI</div><div className="result-value">{money(plan.rows[0][1])} → {money(plan.rows.at(-1)[1])} so'm</div></>}
-          <div className="loan-summary">
-            <div className="loan-stat"><span>Jami to'lov</span><strong>{money(plan.total)} so'm</strong></div>
-            <div className="loan-stat"><span>Foiz xarajati</span><strong>{money(plan.total - A)} so'm</strong></div>
-          </div>
-          <details className="loan-schedule">
-            <summary>To'lov jadvali ({N} oy)</summary>
-            <div className="table-wrap"><table>
-              <thead><tr><th>Oy</th><th>To'lov</th><th>Asosiy qarz</th><th>Foiz</th><th>Qoldiq</th></tr></thead>
-              <tbody>{plan.rows.map(row => <tr key={row[0]}><td>{row[0]}</td>{row.slice(1).map((v, i) => <td key={i}>{money(v)}</td>)}</tr>)}</tbody>
-            </table></div>
-          </details>
-          <div className="result-note">Bank komissiyasi, sug'urta va boshqa xarajatlar kiritilmagan.</div>
         </>}
       </div>
     </Card>

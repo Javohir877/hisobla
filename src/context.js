@@ -22,9 +22,17 @@ export const PAGES = {
   converter: { title: "Konvertor", desc: "Uzunlik, og'irlik, harorat va boshqa birliklarni o'tkazing." },
   percent: { title: "Foiz kalkulyatori", desc: "Foizni hisoblang yoki qiymatdagi o'zgarishni toping." },
   bmi: { title: "Tana massasi (BMI)", desc: "Bo'yingiz va vazningizga qarab tana massasi indeksini hisoblang." },
-  loan: { title: "Kredit kalkulyatori", desc: "Oylik to'lov va kredit bo'yicha jami xarajatni hisoblang." },
+  loan: { title: "Kredit kalkulyatori", desc: "Annuitet va differensialni solishtiring, to'lov jadvalini oling, muddatidan oldin to'lashni hisoblang." },
+  deposit: { title: "Depozit kalkulyatori", desc: "Oddiy va murakkab foiz, kapitalizatsiya va har oy qo'shib borish." },
+  currency: { title: "Valyuta kurslari", desc: "Markaziy bankning rasmiy kurslari, konvertor va kurs tarixi." },
+  salary: { title: "Ish haqi kalkulyatori", desc: "Hisoblangan oylikdan qo'lga tegadigan summa: JShDS, INPS, ijtimoiy soliq." },
+  taxes: { title: "Soliq kalkulyatorlari", desc: "QQS, aylanmadan olinadigan soliq va foyda solig'i." },
+  taxcal: { title: "Soliq kalendari", desc: "Hisobot topshirish muddatlari va yaqinlashayotgan sanalar." },
+  scoring: { title: "Kredit scoring", desc: "Daromad, qarz yuki va kredit tarixi bo'yicha o'quv modeli." },
+  analysis: { title: "Moliyaviy tahlil", desc: "Balans raqamlaridan likvidlik, rentabellik va aylanuvchanlik koeffitsientlari." },
   settings: { title: "Sozlamalar", desc: "Ilovani o'zingizga moslang." }
 };
 
 /* Ilovada Asosiy sahifadan ochiladigan kichik vositalar ("orqaga" tugmasi bilan) */
-export const SUB_PAGES = ["converter", "percent", "bmi", "loan"];
+export const FINANCE_PAGES = ["loan", "deposit", "currency", "salary", "taxes", "taxcal", "scoring", "analysis"];
+export const SUB_PAGES = ["converter", "percent", "bmi", ...FINANCE_PAGES];
