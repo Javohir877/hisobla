@@ -42,42 +42,58 @@ export function Speaker({ level = 2, size = 18 }) {
 /* ---------- Sayt: yon menyu ---------- */
 const SITE_NAV = ["calculator", "fractions", "roots", "converter", "percent", "bmi"];
 
-export function Sidebar() {
+/* Yon menyudagi qisqa nomlar (sahifa sarlavhasi uzunroq bo'lishi mumkin) */
+const NAV_LABELS = {
+  percent: "Foiz", bmi: "BMI", loan: "Kredit", deposit: "Depozit", currency: "Valyuta",
+  salary: "Ish haqi", taxes: "Soliqlar", taxcal: "Soliq kalendari", scoring: "Scoring", analysis: "Moliyaviy tahlil"
+};
+
+function NavItem({ page: key }) {
   const { page, navigate } = useApp();
+  return (
+    <button type="button" className={`nav-item${page === key ? " active" : ""}`} title={PAGES[key].title}
+      aria-current={page === key ? "page" : undefined} onClick={() => navigate(key)}>
+      <span className="nav-icon"><Icon name={key} /></span>
+      <span>{NAV_LABELS[key] || PAGES[key].title}</span>
+    </button>
+  );
+}
+
+/* Yig'iladigan bo'lim: ochiq/yopiq holati saqlanadi, joriy sahifa turgan bo'lim doim ochiq */
+function NavGroup({ id, title, pages }) {
+  const { page } = useApp();
+  const [open, setOpen] = useState(() => read(`hisobla-nav-${id}`) !== "0");
+  const hasActive = pages.includes(page);
+  const shown = open || hasActive;
+  const toggle = () => { const next = !shown; setOpen(next); write(`hisobla-nav-${id}`, next ? "1" : "0"); };
+  return (
+    <div className={`nav-group${shown ? "" : " collapsed"}`}>
+      <button type="button" className="sidebar-caption" aria-expanded={shown} onClick={toggle} disabled={hasActive}>
+        <span>{title}</span>
+        {!shown && <span className="nav-count">{pages.length}</span>}
+        <svg className="nav-chevron" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+      </button>
+      <nav className="tool-nav" aria-label={title}>
+        {pages.map(key => <NavItem key={key} page={key} />)}
+      </nav>
+    </div>
+  );
+}
+
+export function Sidebar() {
   return (
     <aside className="sidebar">
       <a className="brand" href="./" aria-label="Hisobla bosh sahifa">
         <img className="brand-mark" src="avatar.svg" alt="" width="35" height="35" />
         <span>hisobla<span className="brand-dot">.</span></span>
       </a>
-      <div className="sidebar-caption">ASOSIY</div>
-      <nav className="tool-nav" aria-label="Kalkulyator turlari">
-        {SITE_NAV.map(key => (
-          <button key={key} type="button" className={`nav-item${page === key ? " active" : ""}`}
-            aria-current={page === key ? "page" : undefined} onClick={() => navigate(key)}>
-            <span className="nav-icon"><Icon name={key} /></span>
-            <span>{PAGES[key].title}</span>
-          </button>
-        ))}
-      </nav>
-      <div className="sidebar-caption">MOLIYA</div>
-      <nav className="tool-nav" aria-label="Moliyaviy vositalar">
-        {FINANCE_PAGES.map(key => (
-          <button key={key} type="button" className={`nav-item${page === key ? " active" : ""}`}
-            aria-current={page === key ? "page" : undefined} onClick={() => navigate(key)}>
-            <span className="nav-icon"><Icon name={key} /></span>
-            <span>{PAGES[key].title}</span>
-          </button>
-        ))}
-      </nav>
-      <div className="sidebar-caption">BOSHQA</div>
-      <nav className="tool-nav" aria-label="Sozlamalar">
-        <button type="button" className={`nav-item${page === "settings" ? " active" : ""}`}
-          aria-current={page === "settings" ? "page" : undefined} onClick={() => navigate("settings")}>
-          <span className="nav-icon"><Icon name="settings" /></span>
-          <span>Sozlamalar</span>
-        </button>
-      </nav>
+      <div className="sidebar-navs">
+        <NavGroup id="main" title="Asosiy" pages={SITE_NAV} />
+        <NavGroup id="finance" title="Moliya" pages={FINANCE_PAGES} />
+        <nav className="tool-nav nav-settings" aria-label="Sozlamalar">
+          <NavItem page="settings" />
+        </nav>
+      </div>
       <div className="sidebar-bottom">
         <div className="sidebar-note">
           <span className="note-icon"><Emoji name="sparkles" anim="twinkle" size="22px" /></span>

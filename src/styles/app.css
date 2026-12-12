@@ -107,7 +107,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
   display: flex;
   align-items: center;
   gap: 10px;
-  margin: 0 0 49px 7px;
+  margin: 0 0 26px 7px;
   color: var(--ink);
   font-family: Manrope, sans-serif;
   font-size: 21px;
@@ -125,17 +125,40 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 
 .brand-dot { color: var(--accent); }
 .sidebar-caption {
-  margin: 0 0 12px 10px;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 4px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
   color: var(--muted-2);
+  font: inherit;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.4px;
+  text-transform: uppercase;
+  cursor: pointer;
 }
-.tool-nav { display: grid; gap: 5px; }
+.sidebar-caption:hover:not(:disabled) { color: var(--ink-3); background: var(--surface-2); }
+.sidebar-caption:disabled { cursor: default; }
+.nav-chevron { margin-left: auto; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s ease; }
+.sidebar-caption:disabled .nav-chevron { opacity: .35; }
+.nav-group.collapsed .nav-chevron { transform: rotate(-90deg); }
+.nav-count { padding: 1px 7px; border-radius: 10px; background: var(--surface-2); color: var(--muted); font-size: 10px; letter-spacing: 0; }
+.nav-group { margin-bottom: 12px; }
+.nav-group.collapsed { margin-bottom: 4px; }
+.nav-group.collapsed .tool-nav { display: none; }
+.nav-settings { margin-top: 2px; padding-top: 10px; border-top: 1px solid var(--border); }
+.sidebar { overflow-y: auto; scrollbar-width: thin; }
+@media (max-height: 820px) { .sidebar-note { display: none; } }
+.tool-nav { display: grid; gap: 2px; }
 .nav-item {
   display: flex;
   width: 100%;
-  min-height: 46px;
+  min-height: 40px;
   align-items: center;
   gap: 13px;
   padding: 0 12px;
@@ -726,6 +749,11 @@ h1 {
   .brand { margin: 0 0 12px 2px; font-size: 19px; }
   .brand-mark { width: 31px; height: 31px; border-radius: 8px; }
   .sidebar-caption, .sidebar-bottom { display: none; }
+  .sidebar { overflow: visible; }
+  .sidebar-navs { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 10px; scrollbar-width: none; }
+  .sidebar-navs::-webkit-scrollbar { display: none; }
+  .sidebar-navs .nav-group, .sidebar-navs .tool-nav, .nav-group.collapsed .tool-nav { display: contents; }
+  .tool-nav.nav-settings { padding: 0; border: 0; }
   .tool-nav { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 10px; scrollbar-width: none; }
   .tool-nav::-webkit-scrollbar { display: none; }
   .nav-item { width: auto; min-width: max-content; min-height: 39px; gap: 7px; padding: 0 10px; font-size: 12px; }
