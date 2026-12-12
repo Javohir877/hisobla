@@ -50,4 +50,4 @@ jobs:
         if: steps.token.outputs.ok == 'true'
         env:
           WRANGLER_HIDE_BANNER: "true"
-        run: npx --yes wrangler@4 pages deploy dist --project-name hisobla --branch main --commit-hash "$GITHUB_SHA"
+        run: npx --yes wrangler@4 pages deploy dist --project-name hisobla-uz --branch main --commit-hash "$GITHUB_SHA"
