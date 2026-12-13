@@ -11,6 +11,7 @@ const TOOLS = [
   ["fractions", "Kasrlar", "Yechim bilan", "#8b5cf6"],
   ["roots", "Ildizlar", "√ aniq javob", "#6366f1"],
   ["equations", "Tenglamalar", "Kvadrat, kub, sistema", "#db2777"],
+  ["inequalities", "Tengsizliklar", "Intervallar usuli", "#9333ea"],
   ["matrix", "Matritsalar", "det, A⁻¹, A·B", "#0f766e"],
   ["calculus", "Hosila, integral", "f′(x), ∫, grafik", "#c2410c"],
   ["numbers", "Sonlar", "Tub, EKUB, n!", "#7c3aed"],
@@ -82,7 +83,7 @@ export default function Home() {
       </section>
 
       <h3 className="home-title">Vositalar</h3>
-      <TileGrid items={TOOLS} wide={[0, TOOLS.length - 1]} navigate={navigate} />
+      <TileGrid items={TOOLS} wide={TOOLS.length % 3 === 2 ? [0, TOOLS.length - 1] : TOOLS.length % 3 === 1 ? [0] : []} navigate={navigate} />
 
       <h3 className="home-title">Moliya</h3>
       <TileGrid items={FINANCE} offset={TOOLS.length} wide={[0, FINANCE.length - 1]} navigate={navigate} />

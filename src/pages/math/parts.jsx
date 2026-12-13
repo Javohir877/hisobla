@@ -17,7 +17,14 @@ export function Steps({ steps, title = "Yechim qadamlari", open = true }) {
   return (
     <details className="math-steps" open={open}>
       <summary>{title}</summary>
-      <ol>{steps.map((s, i) => <li key={i} className={s.startsWith("   ") ? "sub" : ""}>{s.trim()}</li>)}</ol>
+      <ol>{(() => {
+        let n = 0;
+        return steps.map((s, i) => {
+          const sub = s.startsWith("   ");
+          if (!sub) n++;
+          return <li key={i} className={sub ? "sub" : ""} value={sub ? undefined : n}>{s.trim()}</li>;
+        });
+      })()}</ol>
     </details>
   );
 }

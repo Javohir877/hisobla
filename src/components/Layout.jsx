@@ -17,6 +17,7 @@ export const ICONS = {
   bmi: <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" />,
   loan: <><rect x="3.5" y="6" width="17" height="12" rx="2.5" /><path d="M3.5 10h17M7 14.5h4" /></>,
   equations: <><path d="M4 9h7M4 15h7M14 7.5l5 9M19 7.5l-5 9" /></>,
+  inequalities: <><path d="M10 6 4 12l6 6M20 9h-7M20 15h-7" /></>,
   matrix: <><path d="M7 4H5v16h2M17 4h2v16h-2" /><circle cx="9.5" cy="9" r=".9" /><circle cx="14.5" cy="9" r=".9" /><circle cx="9.5" cy="15" r=".9" /><circle cx="14.5" cy="15" r=".9" /></>,
   calculus: <><path d="M14.5 4.5c-1.6-1.2-3.6-.3-4 1.8L8.7 17.7c-.4 2.1-2.4 3-4 1.8" /><path d="M7 11h5" /></>,
   numbers: <><path d="M9 4 7 20M17 4l-2 16M4.5 9h15M4 15h15" /></>,
@@ -45,7 +46,7 @@ export function Speaker({ level = 2, size = 18 }) {
 }
 
 /* ---------- Sayt: yon menyu ---------- */
-const SITE_NAV = ["calculator", "fractions", "roots", "equations", "matrix", "calculus", "numbers", "stats", "converter", "percent", "bmi"];
+const SITE_NAV = ["calculator", "fractions", "roots", "equations", "inequalities", "matrix", "calculus", "numbers", "stats", "converter", "percent", "bmi"];
 
 /* Yon menyudagi qisqa nomlar (sahifa sarlavhasi uzunroq bo'lishi mumkin) */
 const NAV_LABELS = {

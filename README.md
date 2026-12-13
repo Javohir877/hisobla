@@ -9,7 +9,7 @@ Ilmiy kalkulyator, **kasrlar bosqichma-bosqich yechim bilan**, o'lchov konvertor
 ## Imkoniyatlar
 - Kasrlar aniq hisoblanadi (BigInt): `1/2 + 1/3 = 5/6`, `0,1 + 0,2 = 0,3`, davriy kasrlar `0,(3)`
 - Kasrlar bo'limi: amallar, qisqartirish (EKUB, Yevklid), o'nli ⇄ oddiy, taqqoslash va mashq
-- Matematika: kvadrat/kub tenglamalar va sistemalar (aniq ildizlar, qadamlar), matritsalar (det, A⁻¹, A·B, rang),
+- Matematika: kvadrat/kub tenglamalar va sistemalar (aniq ildizlar, qadamlar), tengsizliklar (intervallar usuli), matritsalar (det, A⁻¹, A·B, rang),
   simvolik hosila, aniq integral, nollar va ekstremumlar, katta sonlarni tub ko'paytuvchilarga ajratish, EKUB/EKUK, n!, C(n,k), sanoq sistemalari, statistika
 - Moliya: kredit (annuitet/differensial, jadval, muddatidan oldin to'lash), depozit, valyuta kurslari (cbu.uz API),
   ish haqi (JShDS, INPS, ijtimoiy soliq), QQS / aylanma / foyda solig'i, soliq kalendari, kredit scoring (demo), moliyaviy tahlil
