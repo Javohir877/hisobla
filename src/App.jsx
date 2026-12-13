@@ -11,6 +11,11 @@ import Calculator, { HistoryList } from "./pages/Calculator.jsx";
 import Fractions from "./pages/Fractions.jsx";
 import Roots from "./pages/Roots.jsx";
 import { Converter, Percent, Bmi } from "./pages/Tools.jsx";
+import Equations from "./pages/math/Equations.jsx";
+import Matrix from "./pages/math/Matrix.jsx";
+import Calculus from "./pages/math/Calculus.jsx";
+import Numbers from "./pages/math/Numbers.jsx";
+import Statistics from "./pages/math/Statistics.jsx";
 import Loan from "./pages/finance/Loan.jsx";
 import Deposit from "./pages/finance/Deposit.jsx";
 import Currency from "./pages/finance/Currency.jsx";
@@ -24,7 +29,7 @@ import { configureSound, playSound, soundForElement, soundForKey } from "./lib/s
 import Settings from "./pages/Settings.jsx";
 import Emoji from "./components/Emoji.jsx";
 
-const PAGE_COMPONENTS = { home: Home, calculator: Calculator, fractions: Fractions, roots: Roots, converter: Converter, percent: Percent, bmi: Bmi, loan: Loan, deposit: Deposit, currency: Currency, salary: Salary, taxes: Taxes, taxcal: TaxCalendar, scoring: Scoring, analysis: Analysis, settings: Settings };
+const PAGE_COMPONENTS = { home: Home, calculator: Calculator, fractions: Fractions, roots: Roots, equations: Equations, matrix: Matrix, calculus: Calculus, numbers: Numbers, stats: Statistics, converter: Converter, percent: Percent, bmi: Bmi, loan: Loan, deposit: Deposit, currency: Currency, salary: Salary, taxes: Taxes, taxcal: TaxCalendar, scoring: Scoring, analysis: Analysis, settings: Settings };
 const DEFAULT_PAGE = IS_APP ? "home" : "calculator";
 const DEFAULT_SETTINGS = { degrees: true, fractionFirst: false, scientific: false, haptics: true, sound: true, soundPack: "deep", soundVolume: 0.7 };
 

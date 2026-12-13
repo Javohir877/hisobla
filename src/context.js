@@ -19,6 +19,11 @@ export const PAGES = {
   calculator: { title: "Kalkulyator", desc: "Kundalik va murakkab hisob-kitoblar uchun. Kasrlar aniq hisoblanadi." },
   fractions: { title: "Kasrlar", desc: "Oddiy kasrlar ustida amallar — bosqichma-bosqich tushuntirish bilan." },
   roots: { title: "Ildizlar", desc: "Ildizlarni soddalashtirish, qo'shish, ko'paytirish va maxrajni ildizdan qutqarish — qadam-baqadam." },
+  equations: { title: "Tenglamalar", desc: "Kvadrat va kub tenglamalar, tenglamalar sistemasi — aniq javob va yechim qadamlari bilan." },
+  matrix: { title: "Matritsalar", desc: "Determinant, teskari matritsa, ko'paytma, rang va daraja — aniq kasrlar bilan." },
+  calculus: { title: "Hosila va integral", desc: "Funksiyaning hosilasi, aniq integrali, nollari, ekstremumlari va grafigi." },
+  numbers: { title: "Sonlar nazariyasi", desc: "Katta sonlarni tub ko'paytuvchilarga ajratish, EKUB/EKUK, kombinatorika, sanoq sistemalari." },
+  stats: { title: "Statistika", desc: "O'rtacha, mediana, moda, standart chetlanish, kvartillar va chastotalar." },
   converter: { title: "Konvertor", desc: "Uzunlik, og'irlik, harorat va boshqa birliklarni o'tkazing." },
   percent: { title: "Foiz kalkulyatori", desc: "Foizni hisoblang yoki qiymatdagi o'zgarishni toping." },
   bmi: { title: "Tana massasi (BMI)", desc: "Bo'yingiz va vazningizga qarab tana massasi indeksini hisoblang." },
@@ -35,4 +40,5 @@ export const PAGES = {
 
 /* Ilovada Asosiy sahifadan ochiladigan kichik vositalar ("orqaga" tugmasi bilan) */
 export const FINANCE_PAGES = ["loan", "deposit", "currency", "salary", "taxes", "taxcal", "scoring", "analysis"];
-export const SUB_PAGES = ["converter", "percent", "bmi", ...FINANCE_PAGES];
+export const MATH_PAGES = ["equations", "matrix", "calculus", "numbers", "stats"];
+export const SUB_PAGES = [...MATH_PAGES, "converter", "percent", "bmi", ...FINANCE_PAGES];

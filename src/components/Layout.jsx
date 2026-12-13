@@ -16,6 +16,11 @@ export const ICONS = {
   percent: <><path d="M18 6 6 18" /><circle cx="7.5" cy="7.5" r="2.5" /><circle cx="16.5" cy="16.5" r="2.5" /></>,
   bmi: <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" />,
   loan: <><rect x="3.5" y="6" width="17" height="12" rx="2.5" /><path d="M3.5 10h17M7 14.5h4" /></>,
+  equations: <><path d="M4 9h7M4 15h7M14 7.5l5 9M19 7.5l-5 9" /></>,
+  matrix: <><path d="M7 4H5v16h2M17 4h2v16h-2" /><circle cx="9.5" cy="9" r=".9" /><circle cx="14.5" cy="9" r=".9" /><circle cx="9.5" cy="15" r=".9" /><circle cx="14.5" cy="15" r=".9" /></>,
+  calculus: <><path d="M14.5 4.5c-1.6-1.2-3.6-.3-4 1.8L8.7 17.7c-.4 2.1-2.4 3-4 1.8" /><path d="M7 11h5" /></>,
+  numbers: <><path d="M9 4 7 20M17 4l-2 16M4.5 9h15M4 15h15" /></>,
+  stats: <><path d="M4 20h16" /><rect x="5.5" y="12" width="3" height="6" rx="1" /><rect x="10.5" y="6" width="3" height="12" rx="1" /><rect x="15.5" y="9" width="3" height="9" rx="1" /></>,
   deposit: <><path d="M4 20h16M5 17V10M9.5 17V10M14.5 17V10M19 17V10M3.5 8 12 3.5 20.5 8Z" /></>,
   currency: <><circle cx="12" cy="12" r="8.5" /><path d="M14.8 9.2c-.5-.9-1.6-1.4-2.8-1.4-1.6 0-2.8.8-2.8 2s1.2 1.7 2.8 2.1 2.8.9 2.8 2.1-1.2 2.1-2.8 2.1c-1.3 0-2.4-.6-2.9-1.5M12 6v1.8M12 16.2V18" /></>,
   salary: <><rect x="3.5" y="7" width="17" height="12" rx="2.5" /><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3.5 12.5h17" /></>,
@@ -40,11 +45,11 @@ export function Speaker({ level = 2, size = 18 }) {
 }
 
 /* ---------- Sayt: yon menyu ---------- */
-const SITE_NAV = ["calculator", "fractions", "roots", "converter", "percent", "bmi"];
+const SITE_NAV = ["calculator", "fractions", "roots", "equations", "matrix", "calculus", "numbers", "stats", "converter", "percent", "bmi"];
 
 /* Yon menyudagi qisqa nomlar (sahifa sarlavhasi uzunroq bo'lishi mumkin) */
 const NAV_LABELS = {
-  percent: "Foiz", bmi: "BMI", loan: "Kredit", deposit: "Depozit", currency: "Valyuta",
+  percent: "Foiz", bmi: "BMI", calculus: "Hosila va integral", numbers: "Sonlar nazariyasi", loan: "Kredit", deposit: "Depozit", currency: "Valyuta",
   salary: "Ish haqi", taxes: "Soliqlar", taxcal: "Soliq kalendari", scoring: "Scoring", analysis: "Moliyaviy tahlil"
 };
 

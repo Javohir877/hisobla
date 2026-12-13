@@ -1775,7 +1775,7 @@ h1 {
 .finance-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .finance-stack > .card { margin: 0; }
 .finance-tabs { margin-bottom: 0; }
-@media (max-width: 620px) { .frac-tabs.finance-tabs { grid-template-columns: repeat(3, 1fr); } .finance-tabs .frac-tab { padding: 10px 4px; font-size: 12px; white-space: nowrap; } }
+@media (max-width: 620px) { .frac-tabs.finance-tabs { display: flex; overflow-x: auto; } .finance-tabs .frac-tab { flex: 1 0 auto; padding: 10px 12px; font-size: 12px; white-space: nowrap; } }
 .field-label { color: var(--ink-3); font-size: 11px; font-weight: 600; }
 .field-hint { color: var(--muted); font-size: 10.5px; line-height: 1.35; }
 .form-grid + .form-grid, .form-grid + .field, .field + .form-grid, .segmented + .form-grid, .finance-stack .field + .stat-row { margin-top: 14px; }
@@ -1947,4 +1947,104 @@ h1 {
   .card { box-shadow: none !important; border: 1px solid #ddd !important; break-inside: avoid; }
   .table-wrap, .table-wrap.tall { max-height: none !important; overflow: visible !important; }
   .loan-schedule:not([open]) > .table-wrap { display: block; }
+}
+.chart-zero { stroke: var(--muted-2); stroke-width: 1; }
+
+/* =================== MURAKKAB MATEMATIKA =================== */
+.field input.invalid, .data-area.invalid, .matrix-grid input.invalid, .system-cell input.invalid { border-color: var(--danger); }
+.q-field.wide input { font-family: Manrope, sans-serif; font-size: 16px; }
+.math-error { margin-top: 12px; padding: 10px 14px; border-radius: 11px; background: color-mix(in srgb, var(--danger) 10%, var(--surface)); color: var(--danger); font-size: 12.5px; }
+.math-steps { margin-top: 14px; border-radius: 12px; background: var(--surface-2); }
+.math-steps > summary { padding: 11px 14px; color: var(--ink-2); font-size: 12.5px; font-weight: 700; cursor: pointer; }
+.math-steps ol { margin: 0; padding: 0 16px 14px 36px; display: grid; gap: 7px; }
+.math-steps li { color: var(--ink-2); font-family: Manrope, sans-serif; font-size: 13px; line-height: 1.55; overflow-wrap: anywhere; }
+.math-steps li.sub { list-style: none; margin-left: 4px; color: var(--ink-3); font-size: 12.5px; }
+.math-steps li::marker { color: var(--muted); font-size: 11px; }
+.verdict-line.warn { background: color-mix(in srgb, var(--danger) 9%, var(--surface)); color: var(--ink-2); }
+.verdict-line.neutral { background: var(--surface-2); color: var(--ink-2); }
+.verdict-line.neutral b { color: var(--ink); }
+.equation-preview { margin-top: 14px; padding: 12px 14px; border-radius: 11px; background: var(--accent-soft-2); color: var(--ink); font-family: Manrope, sans-serif; font-size: 18px; font-weight: 700; text-align: center; overflow-wrap: anywhere; }
+.coef-row { display: grid; gap: 10px; }
+.coef-row.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.coef-row.n4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.coef-row input, .system-cell input, .matrix-grid input { text-align: center; font-family: Manrope, sans-serif; }
+.stat-value { font-family: Manrope, sans-serif; }
+
+.system-grid { display: grid; gap: 8px; margin-top: 14px; overflow-x: auto; padding-bottom: 4px; }
+.system-row { display: flex; align-items: center; gap: 6px; min-width: max-content; }
+.system-cell { display: inline-flex; align-items: center; gap: 6px; }
+.system-cell input, .matrix-grid input {
+  width: 58px; min-height: 40px; padding: 6px; border: 1.5px solid var(--border-strong); border-radius: 9px;
+  background: var(--surface); color: var(--ink); font-size: 14px; outline: none;
+}
+.system-cell input:focus, .matrix-grid input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-ring); }
+.system-cell i { color: var(--ink-2); font-family: Manrope, sans-serif; font-size: 14px; font-style: normal; font-weight: 700; }
+.system-cell b { color: var(--muted); font-size: 15px; }
+.general-solution { display: grid; gap: 3px; margin-top: 8px; color: var(--ink); font-family: Manrope, sans-serif; font-size: 15px; font-weight: 700; }
+
+.op-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 11px; background: var(--surface-2); }
+.op-chip { font-family: Manrope, sans-serif; font-size: 13px; }
+.matrix-pair { display: grid; gap: 16px; margin-top: 16px; }
+.matrix-pair.two { grid-template-columns: 1fr 1fr; }
+.matrix-input { display: grid; gap: 8px; justify-items: start; min-width: 0; }
+.matrix-head { display: flex; align-items: center; gap: 12px; }
+.matrix-head strong { font-family: Manrope, sans-serif; font-size: 17px; color: var(--ink); }
+.matrix-size { display: inline-flex; align-items: center; gap: 4px; color: var(--ink-3); font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.matrix-size button { width: 24px; height: 24px; border: 0; border-radius: 6px; background: var(--surface-2); color: var(--ink-2); font-size: 14px; cursor: pointer; }
+.matrix-size span { margin: 0 3px; color: var(--muted); }
+.bracket { position: relative; display: grid; grid-template-columns: repeat(var(--cols), auto); gap: 6px; padding: 6px 12px; }
+.bracket::before, .bracket::after { content: ""; position: absolute; top: 0; bottom: 0; width: 7px; border: 2px solid var(--ink-3); }
+.bracket::before { left: 0; border-right: 0; border-radius: 6px 0 0 6px; }
+.bracket::after { right: 0; border-left: 0; border-radius: 0 6px 6px 0; }
+.matrix-grid { max-width: 100%; overflow-x: auto; }
+.matrix-result { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; overflow-x: auto; }
+.matrix-eq { color: var(--ink-2); font-family: Manrope, sans-serif; font-size: 16px; font-weight: 700; }
+.matrix-view { gap: 8px 18px; padding: 8px 16px; }
+.matrix-view span { min-width: 28px; color: var(--ink); font-family: Manrope, sans-serif; font-size: 15px; font-weight: 600; text-align: center; font-variant-numeric: tabular-nums; }
+
+.formula-list { display: grid; gap: 8px; }
+.formula { display: flex; gap: 10px; align-items: baseline; padding: 11px 14px; border-radius: 11px; background: var(--surface-2); overflow-x: auto; }
+.formula span { flex: none; color: var(--muted); font-size: 12.5px; font-weight: 700; }
+.formula strong { color: var(--ink); font-family: Manrope, sans-serif; font-size: 16px; white-space: nowrap; }
+.formula.accent { background: var(--accent-soft-2); }
+.formula.accent strong { color: var(--accent-strong); }
+.point-lists { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+.point-lists h3 { margin: 0 0 8px; color: var(--muted); font-size: 11.5px; font-weight: 700; }
+.point-lists > div { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 6px; }
+.point-lists h3 { flex-basis: 100%; }
+.point { padding: 5px 9px; border-radius: 8px; background: var(--surface-2); color: var(--ink-2); font-size: 12px; font-variant-numeric: tabular-nums; }
+.point.min { background: color-mix(in srgb, var(--success) 12%, var(--surface)); }
+.point.max { background: color-mix(in srgb, var(--danger) 10%, var(--surface)); }
+.muted { color: var(--muted); font-size: 12px; }
+
+.factor-formula { margin-top: 12px; padding: 12px 14px; border-radius: 11px; background: var(--accent-soft-2); color: var(--ink); font-family: Manrope, sans-serif; font-size: 17px; font-weight: 700; line-height: 1.5; overflow-wrap: anywhere; }
+.divisor-list { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 14px; }
+.divisor-list span { padding: 3px 8px; border-radius: 7px; background: var(--surface); color: var(--ink-2); font-size: 12px; font-variant-numeric: tabular-nums; }
+.comb-list { display: grid; gap: 10px; margin-top: 14px; }
+.comb { display: grid; gap: 4px; padding: 12px 14px; border-radius: 11px; background: var(--surface-2); min-width: 0; }
+.comb > span { color: var(--muted); font-size: 11.5px; font-weight: 700; }
+.comb > small { color: var(--muted); font-size: 11px; }
+.big-value { color: var(--ink); font-family: Manrope, sans-serif; font-size: 17px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.big-number { display: grid; gap: 4px; }
+.big-number .big-value { max-height: 120px; overflow-y: auto; font-size: 13px; line-height: 1.5; }
+.big-number small { color: var(--accent-strong); font-size: 11px; font-weight: 700; }
+.base-list { display: grid; margin-top: 14px; }
+.base-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--border); color: var(--ink-3); font-size: 12.5px; }
+.base-row:last-child { border-bottom: 0; }
+.base-row code { color: var(--ink); font-family: Manrope, monospace; font-size: 15px; font-weight: 700; overflow-wrap: anywhere; text-align: right; }
+.base-row select { padding: 5px 8px; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface); color: var(--ink-2); font: inherit; }
+
+.data-area { width: 100%; padding: 12px 14px; border: 1.5px solid var(--border-strong); border-radius: 11px; background: var(--surface); color: var(--ink); font-family: Manrope, sans-serif; font-size: 15px; line-height: 1.6; resize: vertical; outline: none; }
+.data-area:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-ring); }
+.freq-list { display: grid; gap: 7px; }
+.freq { display: grid; grid-template-columns: 70px 1fr 32px; gap: 10px; align-items: center; color: var(--ink-2); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.freq b { text-align: right; }
+
+@media (max-width: 620px) {
+  .coef-row.n4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .op-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .op-chip { padding: 7px 4px; font-size: 12px; }
+  .matrix-pair.two { grid-template-columns: 1fr; }
+  .point-lists { grid-template-columns: 1fr; }
+  .system-cell input, .matrix-grid input { width: 50px; }
 }
