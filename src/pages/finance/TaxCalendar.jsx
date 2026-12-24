@@ -4,6 +4,7 @@ import { upcomingDeadlines, daysUntil, monthName } from "../../lib/finance.js";
 import { useStored, read, write } from "../../lib/storage.js";
 import { Card, Segmented } from "../../components/Form.jsx";
 import { useApp } from "../../context.js";
+import { BusinessCta } from "../../components/Layout.jsx";
 
 const when = d => (d === 0 ? "Bugun" : d === 1 ? "Ertaga" : d < 0 ? "O'tdi" : `${d} kundan keyin`);
 const dateText = key => {
@@ -72,6 +73,8 @@ export default function TaxCalendar() {
           <span className={`next-when${daysUntil(next.date) <= 3 ? " urgent" : ""}`}>{when(daysUntil(next.date))} — {dateText(next.date)}</span>
         </Card>
       )}
+
+      <BusinessCta />
 
       <Card title="Muddatlar" label="Yuridik shaxslar uchun">
         <div className="calendar-tools">

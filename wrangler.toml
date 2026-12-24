@@ -1,0 +1,9 @@
+# Cloudflare Pages: sayt (dist/) + functions/ + D1 bazasi (tashriflar soni va "Hisobla Biznes" ro'yxati)
+name = "hisobla-uz"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-06-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "hisobla"
+database_id = "673a463c-5abb-4bf5-b82c-616aaf153a9b"

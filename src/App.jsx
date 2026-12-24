@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { AppContext, IS_APP, NATIVE, APP_VERSION, PAGES } from "./context.js";
+import { AppContext, IS_APP, NATIVE, APP_VERSION, PAGES, BASE, pageUrl } from "./context.js";
+import { routeFrom, seoTitle } from "./pages.js";
+import { trackPage } from "./lib/track.js";
 import { useStored, read, write, KEYS } from "./lib/storage.js";
 import { applyTheme, savedChoice, systemTheme } from "./lib/themes.js";
 import { fetchLatestRelease, isNewer } from "./lib/updates.js";
@@ -25,33 +27,30 @@ import Taxes from "./pages/finance/Taxes.jsx";
 import TaxCalendar from "./pages/finance/TaxCalendar.jsx";
 import Scoring from "./pages/finance/Scoring.jsx";
 import Analysis from "./pages/finance/Analysis.jsx";
+import Business from "./pages/Business.jsx";
 import Home from "./pages/Home.jsx";
 import { configureSound, playSound, soundForElement, soundForKey } from "./lib/sounds.js";
 import Settings from "./pages/Settings.jsx";
 import Emoji from "./components/Emoji.jsx";
 
-const PAGE_COMPONENTS = { home: Home, calculator: Calculator, fractions: Fractions, roots: Roots, equations: Equations, inequalities: Inequalities, matrix: Matrix, calculus: Calculus, numbers: Numbers, stats: Statistics, converter: Converter, percent: Percent, bmi: Bmi, loan: Loan, deposit: Deposit, currency: Currency, salary: Salary, taxes: Taxes, taxcal: TaxCalendar, scoring: Scoring, analysis: Analysis, settings: Settings };
+const PAGE_COMPONENTS = { home: Home, calculator: Calculator, fractions: Fractions, roots: Roots, equations: Equations, inequalities: Inequalities, matrix: Matrix, calculus: Calculus, numbers: Numbers, stats: Statistics, converter: Converter, percent: Percent, bmi: Bmi, loan: Loan, deposit: Deposit, currency: Currency, salary: Salary, taxes: Taxes, taxcal: TaxCalendar, scoring: Scoring, analysis: Analysis, business: Business, settings: Settings };
 const DEFAULT_PAGE = IS_APP ? "home" : "calculator";
 const DEFAULT_SETTINGS = { degrees: true, fractionFirst: false, scientific: false, haptics: true, sound: true, soundPack: "deep", soundVolume: 0.7 };
 
-/* Manzildan bo'lim: #fractions, #practice (= kasrlar mashqi) */
-function fromHash() {
-  const hash = location.hash.slice(1);
-  if (hash === "practice") return { page: "fractions", tab: "practice" };
-  return hash in PAGES ? { page: hash } : null;
-}
+/* Manzildan bo'lim: /kredit/, eski #loan, #practice (= kasrlar mashqi) */
+const fromLocation = () => routeFrom(location.pathname, location.hash, BASE);
 
 function initialRoute() {
-  const route = fromHash();
+  const route = fromLocation();
   if (IS_APP) {
     // Ilovada tarix boshida doim "Asosiy" turadi — "orqaga" unga qaytaradi
-    history.replaceState(null, "", "#home");
-    if (route && route.page !== "home") history.pushState(null, "", `#${route.page}`);
+    history.replaceState(null, "", pageUrl("home"));
+    if (route && route.page !== "home") history.pushState(null, "", pageUrl(route.page));
     return route || { page: "home" };
   }
   const saved = read(KEYS.page);
   const result = route || { page: saved in PAGES && saved !== "home" && saved !== "settings" ? saved : DEFAULT_PAGE };
-  history.replaceState(null, "", `#${result.page}`);
+  history.replaceState(null, "", pageUrl(result.page));
   return result;
 }
 
@@ -85,7 +84,7 @@ export default function App() {
   const navigate = useCallback(next => {
     setSheet(null);
     if (pageRef.current === next) return;
-    history.pushState(null, "", `#${next}`);
+    history.pushState(null, "", pageUrl(next));
     navDepth.current++;
     showPage(next);
     window.scrollTo({ top: 0 });
@@ -93,13 +92,13 @@ export default function App() {
 
   const goBack = useCallback(() => {
     if (navDepth.current > 0) history.back();
-    else { history.replaceState(null, "", "#home"); showPage("home"); }
+    else { history.replaceState(null, "", pageUrl("home")); showPage("home"); }
   }, []);
 
   useEffect(() => {
     const onPop = () => {
       navDepth.current = Math.max(0, navDepth.current - 1);
-      const r = fromHash() || { page: DEFAULT_PAGE };
+      const r = fromLocation() || { page: DEFAULT_PAGE };
       if (r.tab) setFractionTab(r.tab);
       showPage(r.page);
       setSheet(null);
@@ -111,6 +110,8 @@ export default function App() {
   useEffect(() => {
     if (!IS_APP) write(KEYS.page, page);
     document.documentElement.dataset.page = page;
+    document.title = seoTitle(page);
+    trackPage(page);
   }, [page]);
 
   /* ---------- Mavzu: saqlangan yoki tizimnikiga mos ---------- */

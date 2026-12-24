@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useApp, IS_APP, PAGES, SUB_PAGES, FINANCE_PAGES, APK_URL } from "../context.js";
+import { useApp, IS_APP, PAGES, SUB_PAGES, FINANCE_PAGES, APK_URL, pageUrl } from "../context.js";
 import { read, write, KEYS } from "../lib/storage.js";
 import Emoji from "./Emoji.jsx";
 
@@ -22,6 +22,7 @@ export const ICONS = {
   calculus: <><path d="M14.5 4.5c-1.6-1.2-3.6-.3-4 1.8L8.7 17.7c-.4 2.1-2.4 3-4 1.8" /><path d="M7 11h5" /></>,
   numbers: <><path d="M9 4 7 20M17 4l-2 16M4.5 9h15M4 15h15" /></>,
   stats: <><path d="M4 20h16" /><rect x="5.5" y="12" width="3" height="6" rx="1" /><rect x="10.5" y="6" width="3" height="12" rx="1" /><rect x="15.5" y="9" width="3" height="9" rx="1" /></>,
+  business: <><path d="M4 20V6.5L12 4v16M12 9h8v11M3 20h18" /><path d="M7.5 9.5h1M7.5 13h1M7.5 16.5h1M15.5 12.5h1M15.5 16h1" /></>,
   deposit: <><path d="M4 20h16M5 17V10M9.5 17V10M14.5 17V10M19 17V10M3.5 8 12 3.5 20.5 8Z" /></>,
   currency: <><circle cx="12" cy="12" r="8.5" /><path d="M14.8 9.2c-.5-.9-1.6-1.4-2.8-1.4-1.6 0-2.8.8-2.8 2s1.2 1.7 2.8 2.1 2.8.9 2.8 2.1-1.2 2.1-2.8 2.1c-1.3 0-2.4-.6-2.9-1.5M12 6v1.8M12 16.2V18" /></>,
   salary: <><rect x="3.5" y="7" width="17" height="12" rx="2.5" /><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3.5 12.5h17" /></>,
@@ -57,11 +58,12 @@ const NAV_LABELS = {
 function NavItem({ page: key }) {
   const { page, navigate } = useApp();
   return (
-    <button type="button" className={`nav-item${page === key ? " active" : ""}`} title={PAGES[key].title}
-      aria-current={page === key ? "page" : undefined} onClick={() => navigate(key)}>
+    <a href={pageUrl(key)} className={`nav-item${page === key ? " active" : ""}`} title={PAGES[key].title}
+      aria-current={page === key ? "page" : undefined}
+      onClick={event => { if (event.ctrlKey || event.metaKey || event.shiftKey) return; event.preventDefault(); navigate(key); }}>
       <span className="nav-icon"><Icon name={key} /></span>
       <span>{NAV_LABELS[key] || PAGES[key].title}</span>
-    </button>
+    </a>
   );
 }
 
@@ -96,7 +98,8 @@ export function Sidebar() {
       <div className="sidebar-navs">
         <NavGroup id="main" title="Asosiy" pages={SITE_NAV} />
         <NavGroup id="finance" title="Moliya" pages={FINANCE_PAGES} />
-        <nav className="tool-nav nav-settings" aria-label="Sozlamalar">
+        <nav className="tool-nav nav-settings" aria-label="Boshqa">
+          <NavItem page="business" />
           <NavItem page="settings" />
         </nav>
       </div>
@@ -195,6 +198,21 @@ export function AppBanner() {
         : <button type="button" className="app-banner-button" onClick={() => toast("Safari'da \"Ulashish\" (□↑) tugmasini bosing va \"Bosh ekranga qo'shish\"ni tanlang.")}>Qanday?</button>}
       <button type="button" className="app-banner-close" aria-label="Yopish" onClick={close}>×</button>
     </div>
+  );
+}
+
+/* Moliya sahifalaridan "Hisobla Biznes"ga taklif */
+export function BusinessCta() {
+  const { navigate } = useApp();
+  return (
+    <button type="button" className="practice-cta business-cta" onClick={() => navigate("business")}>
+      <span className="cta-icon"><Icon name="business" size={26} /></span>
+      <span className="cta-text">
+        <strong>Muddatlarni Telegram'da eslatib turaylikmi?</strong>
+        <small>Hisobla Biznes — buxgalter va tadbirkorlar uchun</small>
+      </span>
+      <span className="cta-arrow" aria-hidden="true">›</span>
+    </button>
   );
 }
 

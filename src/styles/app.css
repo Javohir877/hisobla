@@ -2072,3 +2072,23 @@ h1 {
 .sign-point i.pole { border-style: dashed; border-color: var(--muted); }
 .sign-point small { margin-top: 4px; color: var(--ink-2); font-family: Manrope, sans-serif; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
 .sign-line { padding-bottom: 30px; }
+
+/* =================== HISOBLA BIZNES =================== */
+a.nav-item { text-decoration: none; }
+.business-cta { margin-top: 0; background: linear-gradient(120deg, #0f766e, #2563eb); }
+.tool-grid + .business-cta { margin-top: 14px; }
+.biz-hero { background: linear-gradient(135deg, var(--accent-soft), var(--surface)); }
+.biz-hero h2 { margin: 8px 0; color: var(--ink); font-family: Manrope, sans-serif; font-size: 24px; line-height: 1.25; }
+.biz-hero p { max-width: 60ch; margin: 0; color: var(--ink-3); font-size: 14px; line-height: 1.6; }
+.biz-features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.biz-features .card { margin: 0; padding: 18px; }
+.biz-features h3 { margin: 12px 0 6px; color: var(--ink); font-size: 14.5px; }
+.biz-features p { margin: 0; color: var(--ink-3); font-size: 12.5px; line-height: 1.55; }
+.biz-icon { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 12px; background: var(--accent-soft); color: var(--accent-strong); }
+.biz-icon svg, .business-cta .cta-icon svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.biz-form { display: grid; gap: 14px; }
+.biz-form .inline-check { align-items: flex-start; margin: 0; font-weight: 500; line-height: 1.45; }
+.biz-form .inline-check input { flex: none; }
+.biz-form .math-error { margin: 0; }
+.biz-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+@media (max-width: 800px) { .biz-features { grid-template-columns: 1fr; } }

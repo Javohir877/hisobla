@@ -1,7 +1,7 @@
 import { useState } from "react";
 import M from "../lib/math-core.js";
 import { useApp } from "../context.js";
-import { Icon } from "../components/Layout.jsx";
+import { Icon, BusinessCta } from "../components/Layout.jsx";
 import { exactRadicalForm } from "../lib/radicals.js";
 import Emoji from "../components/Emoji.jsx";
 
@@ -87,6 +87,7 @@ export default function Home() {
 
       <h3 className="home-title">Moliya</h3>
       <TileGrid items={FINANCE} offset={TOOLS.length} wide={[0, FINANCE.length - 1]} navigate={navigate} />
+      <BusinessCta />
 
       <button type="button" className="practice-cta" onClick={() => { setFractionTab("practice"); navigate("fractions"); }}>
         <span className="cta-icon"><Emoji name="target" size="28px" /></span>

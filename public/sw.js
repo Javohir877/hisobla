@@ -1,7 +1,7 @@
 /* Hisobla — oflayn ishlash uchun service worker.
    Vite fayl nomlariga xesh qo'shadi (index-AbC123.js), shuning uchun ularni ro'yxatda emas,
    birinchi ochilganda keshga olamiz. Yangi versiya chiqarilganda VERSION ni o'zgartiring. */
-const VERSION = "hisobla-v10";
+const VERSION = "hisobla-v11";
 const CORE = ["./", "index.html", "avatar.svg", "avatar.png", "icon-192.png", "manifest.webmanifest"];
 
 self.addEventListener("install", event => {
@@ -29,6 +29,16 @@ self.addEventListener("fetch", event => {
     const timeout = new Promise(resolve => setTimeout(resolve, 2500));
     const fast = await Promise.race([network.catch(() => null), timeout]);
     if (fast) return fast;
-    return (await cache.match(request, { ignoreSearch: true })) || network;
+    const saved = await cache.match(request, { ignoreSearch: true });
+    if (saved) return saved;
+    // Oflayn va bu bo'lim hali ochilmagan: bosh sahifa orqali ochamiz (#kredit)
+    if (request.mode === "navigate") {
+      return network.catch(() => {
+        const path = new URL(request.url).pathname.slice(new URL(registration.scope).pathname.length);
+        const slug = path.replace(/\/+$/, "");
+        return slug ? Response.redirect(`${registration.scope}#${slug}`) : Response.error();
+      });
+    }
+    return network;
   })());
 });

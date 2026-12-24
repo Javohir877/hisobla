@@ -19,7 +19,8 @@ Ilmiy kalkulyator, **kasrlar bosqichma-bosqich yechim bilan**, o'lchov konvertor
 ```
 src/
   main.jsx, App.jsx        — kirish nuqtasi, navigatsiya, umumiy holat
-  context.js               — sahifalar ro'yxati va umumiy kontekst
+  pages.js                 — sahifalar ro'yxati va manzillari
+  context.js               — umumiy kontekst
   pages/                   — Home, Calculator, Fractions, Roots, Tools (Konvertor, Foiz, BMI), Settings
   pages/math/              — Tenglamalar, Matritsalar, Hosila va integral, Sonlar nazariyasi, Statistika
   pages/finance/           — Kredit, Depozit, Valyuta, Ish haqi, Soliqlar, Soliq kalendari, Scoring, Tahlil
@@ -43,6 +44,18 @@ npm run build   # dist/ — sayt va APK uchun
 ```
 
 GitHub'ga yuklanganda sayt (`pages.yml`) va APK (`android.yml`) avtomatik yig'iladi.
+
+## Manzillar, hisoblagich va "Hisobla Biznes"
+- `src/pages.js` — sahifalar, manzillari (`/kredit/`) va Google sarlavhalari; `scripts/pages.mjs` har biri uchun alohida sahifa, `sitemap.xml` va `robots.txt` yaratadi
+- `functions/api/` — Cloudflare Pages Functions: `hit` (tashrif soni), `lead` (ro'yxat). Baza: D1 `hisobla`, jadvallar `migrations/` da
+- Hisoblagich IP, cookie yoki kiritilgan sonlarni saqlamaydi — faqat kun, sahifa va manba bo'yicha yig'indi
+- Havolaga `?from=guruh1` qo'shilsa, statistikada `havola:guruh1` bo'lib chiqadi
+
+```bash
+npm run stat                                        # tashriflar va ro'yxat
+npx wrangler d1 migrations apply hisobla --remote   # yangi migratsiyani qo'llash
+npm run build && npx wrangler pages dev             # API bilan mahalliy sinov
+```
 
 ## Litsenziyalar
 
