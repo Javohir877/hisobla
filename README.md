@@ -52,6 +52,7 @@ GitHub'ga yuklanganda sayt (`pages.yml`) va APK (`android.yml`) avtomatik yig'il
 - Havolaga `?from=guruh1` qo'shilsa, statistikada `havola:guruh1` bo'lib chiqadi
 
 - Kabinet: `functions/api/cabinet.js` (kirish, firmalar), `src/components/Cabinet.jsx`; umumiy qoidalar `src/lib/firms.js`
+- Oylik hisobi: `src/lib/payroll.js` (hisob), `src/lib/xlsx.js` (Excel yozuvchi), `src/components/Payroll.jsx` (oyna va PDF varag'i). Xodimlar ma'lumoti faqat qurilmada
 - Telegram bot: `bot/` — alohida Cloudflare Worker (`hisobla-bot`), Durable Object budilnigi bilan har 5 daqiqada ishlaydi (tekshirish: `/holat`), eslatmani 9:00 dan keyin yuboradi.
   Token kiritilgach bot o'zini o'zi ulaydi, kabinet saytda shundan keyin ko'rinadi
 

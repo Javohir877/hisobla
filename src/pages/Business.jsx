@@ -10,7 +10,7 @@ import Cabinet from "../components/Cabinet.jsx";
 const FEATURES = [
   ["taxcal", "Telegram'da eslatma", "Soliq muddatidan 3 kun va 1 kun oldin xabar keladi. Saytni ochish shart emas."],
   ["business", "Hamma firmalar bitta ro'yxatda", "Har bir mijozingizning soliq turi va muddatlari alohida, umumiy kalendar bitta."],
-  ["salary", "Tayyor oylik hisobi — tez orada", "Xodimlar bo'yicha JShDS, INPS va ijtimoiy soliq — Excel yoki PDF'da, logotipingiz bilan."]
+  ["salary", "Tayyor oylik hisobi", "Xodimlar bo'yicha JShDS, INPS va ijtimoiy soliq — Excel yoki PDF'da, logotipingiz bilan."]
 ];
 const EMPTY = { contact: "", name: "", role: "buxgalter", firms: "1", pay: "", consent: false, website: "" };
 

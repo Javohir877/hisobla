@@ -2109,3 +2109,34 @@ a.nav-item { text-decoration: none; }
 .cab-edit { padding-top: 4px; }
 @media (max-width: 800px) { .cab-firms li > div { flex-basis: 100%; } }
 .cab-firms + .cab-edit { padding-top: 0; }
+
+/* Oylik hisobi */
+.pay-back { justify-self: start; margin-bottom: 10px; font-size: 13px; }
+.pay-logo { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 14px; }
+.pay-logo img { max-width: 150px; max-height: 50px; padding: 5px; border-radius: 8px; background: #fff; }
+.pay-logo label { position: relative; display: inline-grid; place-items: center; cursor: pointer; }
+.pay-logo label:focus-within { box-shadow: 0 0 0 3px var(--accent-ring); }
+.pay-logo input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.pay-net { color: var(--ink); font-family: Manrope, sans-serif; font-size: 14px; white-space: nowrap; }
+.pay-export { margin-top: 14px; }
+.print-sheet { display: none; }
+@media print {
+  .print-sheet-on, .print-sheet-on body { height: auto !important; min-height: 0 !important; background: #fff !important; }
+  .print-sheet-on body > :not(.print-sheet) { display: none !important; }
+  .print-sheet { display: block; color: #111; font: 9.5pt/1.35 "DM Sans", Arial, sans-serif; }
+  .print-sheet header { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+  .print-sheet header img { max-width: 170px; max-height: 60px; }
+  .print-sheet h1 { margin: 0 0 3px; color: #111; font-size: 15pt; }
+  .print-sheet p { margin: 0; font-weight: 600; }
+  .print-sheet table { width: 100%; border-collapse: collapse; }
+  .print-sheet th, .print-sheet td { padding: 6px; border: 1px solid #aab2c5; }
+  .print-sheet th { background: #dce5fd; font-size: 8.5pt; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .print-sheet tr { break-inside: avoid; }
+  .print-sheet .n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .print-sheet .sign { min-width: 70px; }
+  .print-sheet .sum td { background: #f1f4fb; font-weight: 700; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .print-sheet dl { width: 330px; margin: 14px 0 26px; break-inside: avoid; }
+  .print-sheet dl div { display: flex; justify-content: space-between; padding: 2px 0; }
+  .print-sheet dd { margin: 0; font-weight: 700; }
+  .print-sheet footer { display: flex; gap: 80px; break-inside: avoid; }
+}

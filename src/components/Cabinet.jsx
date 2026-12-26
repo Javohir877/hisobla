@@ -2,10 +2,11 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { TAX_GROUPS, firmDeadlines, whenText, dateText } from "../lib/firms.js";
 import { daysUntil, monthName } from "../lib/finance.js";
-import { useStored } from "../lib/storage.js";
+import { useStored, remove } from "../lib/storage.js";
 import { post } from "../lib/track.js";
 import { useApp } from "../context.js";
 import { Card } from "./Form.jsx";
+import Payroll, { payrollKey } from "./Payroll.jsx";
 
 /* Botdagi "Kabinetni ochish" havolasi: /biznes/#kod-ABCD2345. Manzil tozalanishidan oldin o'qib olamiz */
 const linkCode = (location.hash.match(/^#kod-([a-z0-9]{8})$/i) || [])[1] || "";
@@ -18,6 +19,7 @@ export default function Cabinet({ bot }) {
   const [session, setSession] = useStored("hisobla-kabinet", { token: "" });
   const [data, setData] = useState(null);
   const [draft, setDraft] = useState(null);
+  const [payFirm, setPayFirm] = useState(null);
   const [code, setCode] = useState(linkCode);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -56,10 +58,13 @@ export default function Cabinet({ bot }) {
     const answer = await call({ action: "firm-save", ...draft });
     if (answer) { setData(answer); setDraft(null); toast("Saqlandi."); }
   };
-  const act = async (body, text) => { const answer = await call(body); if (answer) { setData(answer); toast(text); } };
+  const act = async (body, text) => { const answer = await call(body); if (answer) { setData(answer); toast(text); } return answer; };
   const leave = async action => {
     const answer = await call({ action });
-    if (answer) { setSession({ token: "" }); setData(null); setDraft(null); toast(action === "logout" ? "Kabinetdan chiqdingiz." : "Hisobingiz o'chirildi."); }
+    if (answer) {
+      if (action === "delete-account") data.firms.forEach(f => remove(payrollKey(f.id)));
+      setSession({ token: "" }); setData(null); setDraft(null); toast(action === "logout" ? "Kabinetdan chiqdingiz." : "Hisobingiz o'chirildi.");
+    }
   };
   const toggleTax = key => setDraft(d => ({ ...d, taxes: d.taxes.includes(key) ? d.taxes.filter(t => t !== key) : [...d.taxes, key] }));
   const alert = error && <div className="math-error" role="alert">{error}</div>;
@@ -89,6 +94,7 @@ export default function Cabinet({ bot }) {
       </Card>
     );
   }
+  if (payFirm) return <Payroll key={payFirm.id} firm={payFirm} onClose={() => setPayFirm(null)} />;
   return (
     <>
       <Card title="Firmalarim" label={`${data.firms.length} ta`}>
@@ -97,9 +103,10 @@ export default function Cabinet({ bot }) {
           {data.firms.map(f => (
             <li key={f.id}>
               <div><strong>{f.name}</strong><span>{f.taxes.map(t => TAX_GROUPS[t]?.label).filter(Boolean).join(" · ")}</span></div>
+              <button type="button" className="text-button" aria-label={`${f.name}: oylik hisobi`} onClick={() => setPayFirm(f)}>Oylik hisobi</button>
               <button type="button" className="text-button" aria-label={`${f.name}: tahrirlash`} onClick={() => { setDraft(f); setError(""); }}>Tahrirlash</button>
               <button type="button" className="text-button danger" aria-label={`${f.name}: o'chirish`} disabled={busy}
-                onClick={() => confirm(`"${f.name}" ro'yxatdan o'chirilsinmi?`, () => { setDraft(null); act({ action: "firm-delete", id: f.id }, "Firma o'chirildi."); })}>O'chirish</button>
+                onClick={() => confirm(`"${f.name}" va uning oylik hisoblari o'chirilsinmi?`, async () => { setDraft(null); if (await act({ action: "firm-delete", id: f.id }, "Firma o'chirildi.")) remove(payrollKey(f.id)); })}>O'chirish</button>
             </li>
           ))}
         </ul>

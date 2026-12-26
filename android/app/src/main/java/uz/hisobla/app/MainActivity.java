@@ -7,10 +7,15 @@ import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.print.PrintAttributes;
+import android.print.PrintManager;
+import android.util.Base64;
 import android.view.HapticFeedbackConstants;
 import android.view.View;
 import android.view.Window;
 import android.webkit.JavascriptInterface;
+import android.webkit.ValueCallback;
+import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
@@ -19,12 +24,20 @@ import android.webkit.WebViewClient;
 
 import androidx.webkit.WebViewAssetLoader;
 
+import java.io.IOException;
+import java.io.OutputStream;
+
 /** Hisobla ilovasi: interfeys ilova ichidagi fayllardan, internetsiz ishlaydi. */
 public class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
     private static final String START_URL = "https://" + HOST + "/assets/www/index.html";
 
+    private static final int REQUEST_SAVE = 41;
+    private static final int REQUEST_IMAGE = 42;
+
     private WebView web;
+    private byte[] pendingFile;                     // saqlash joyi tanlanishini kutayotgan fayl
+    private ValueCallback<Uri[]> pendingImage;      // sahifadagi rasm tanlash maydoni
     private final UpdateInstaller updates = new UpdateInstaller(this, this::reportUpdate);
 
     @Override
@@ -62,6 +75,23 @@ public class MainActivity extends Activity {
                 Uri uri = request.getUrl();
                 if (HOST.equals(uri.getHost())) return false;
                 openExternal(uri);
+                return true;
+            }
+        });
+
+        web.setWebChromeClient(new WebChromeClient() {
+            /** Sahifadagi "Logotip qo'shish": tizimning rasm tanlash oynasi. */
+            @Override
+            public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback, FileChooserParams params) {
+                if (pendingImage != null) pendingImage.onReceiveValue(null);
+                pendingImage = callback;
+                Intent pick = new Intent(Intent.ACTION_GET_CONTENT).addCategory(Intent.CATEGORY_OPENABLE).setType("image/*");
+                try {
+                    startActivityForResult(pick, REQUEST_IMAGE);
+                } catch (ActivityNotFoundException e) {
+                    pendingImage = null;
+                    return false;
+                }
                 return true;
             }
         });
@@ -158,11 +188,75 @@ public class MainActivity extends Activity {
         public void downloadUpdate(final String url) {
             runOnUiThread(() -> updates.download(url));
         }
+
+        /** Excel faylni foydalanuvchi tanlagan joyga saqlash (alohida ruxsat kerak emas). */
+        @JavascriptInterface
+        public void saveFile(final String base64, final String name, final String mime) {
+            final byte[] bytes;
+            try {
+                bytes = Base64.decode(base64, Base64.DEFAULT);
+            } catch (IllegalArgumentException e) {
+                runOnUiThread(() -> reportFile(false));
+                return;
+            }
+            runOnUiThread(() -> {
+                pendingFile = bytes;
+                Intent create = new Intent(Intent.ACTION_CREATE_DOCUMENT)
+                        .addCategory(Intent.CATEGORY_OPENABLE).setType(mime).putExtra(Intent.EXTRA_TITLE, name);
+                try {
+                    startActivityForResult(create, REQUEST_SAVE);
+                } catch (ActivityNotFoundException e) {
+                    pendingFile = null;
+                    reportFile(false);
+                }
+            });
+        }
+
+        /** Tizimning chop etish oynasi: u yerda "PDF sifatida saqlash" ham bor. */
+        @JavascriptInterface
+        public void printPage(final String name) {
+            runOnUiThread(() -> {
+                PrintManager printer = (PrintManager) getSystemService(PRINT_SERVICE);
+                if (printer == null) return;
+                printer.print(name, web.createPrintDocumentAdapter(name), new PrintAttributes.Builder()
+                        .setMediaSize(PrintAttributes.MediaSize.ISO_A4.asLandscape()).build());
+            });
+        }
     }
 
     /** Yangilanish holatini sahifaga xabar qilamiz (toast ko'rsatadi). */
     private void reportUpdate(String status) {
         if (web != null) web.evaluateJavascript("window.hisoblaUpdateStatus && window.hisoblaUpdateStatus('" + status + "')", null);
+    }
+
+    private void reportFile(boolean ok) {
+        if (web != null) web.evaluateJavascript("window.hisoblaFileStatus && window.hisoblaFileStatus(" + ok + ")", null);
+    }
+
+    @Override
+    protected void onActivityResult(int request, int result, Intent data) {
+        super.onActivityResult(request, result, data);
+        Uri uri = result == RESULT_OK && data != null ? data.getData() : null;
+        if (request == REQUEST_IMAGE && pendingImage != null) {
+            pendingImage.onReceiveValue(uri == null ? null : new Uri[]{uri});
+            pendingImage = null;
+        } else if (request == REQUEST_SAVE) {
+            byte[] bytes = pendingFile;
+            pendingFile = null;
+            if (uri == null) return;                // foydalanuvchi bekor qildi
+            boolean ok = false;
+            if (bytes != null) {
+                try (OutputStream out = getContentResolver().openOutputStream(uri)) {
+                    if (out != null) {
+                        out.write(bytes);
+                        ok = true;
+                    }
+                } catch (IOException | SecurityException e) {
+                    ok = false;
+                }
+            }
+            reportFile(ok);
+        }
     }
 
     @Override

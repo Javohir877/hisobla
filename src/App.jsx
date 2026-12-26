@@ -205,6 +205,7 @@ export default function App() {
       if (target === "practice") { setFractionTab("practice"); navigate("fractions"); }
       else if (target in PAGES) navigate(target);
     };
+    window.hisoblaFileStatus = ok => toast(ok ? "Fayl saqlandi." : "Faylni saqlab bo'lmadi.");
     window.hisoblaUpdateStatus = status => {
       if (status === "failed") toast("Yangilanishni yuklab bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.");
       if (status === "permission") toast("O'rnatish uchun \"Ushbu manbadan ruxsat berish\"ni yoqing va ilovaga qayting.");
