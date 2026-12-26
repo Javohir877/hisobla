@@ -9,6 +9,7 @@ test("manzil: yangi (/kredit/), eski (#loan) va ichki papkadagi sayt", () => {
   assert.deepEqual(routeFrom("/kredit/index.html", "", "/"), { page: "loan" });
   assert.deepEqual(routeFrom("/", "#loan", "/"), { page: "loan" });
   assert.deepEqual(routeFrom("/", "#practice", "/"), { page: "fractions", tab: "practice" });
+  assert.deepEqual(routeFrom("/biznes/", "#kod-ABCD2345", "/"), { page: "business" });
   for (const p of ["/", "/index.html", "/yoq/"]) assert.equal(routeFrom(p, "", "/"), null);
   assert.equal(routeFrom("/", "#toString", "/"), null);
   for (const key of Object.keys(PAGES)) if (pagePath(key)) assert.equal(routeFrom(`/${pagePath(key)}`, "", "/").page, key);

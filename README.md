@@ -51,7 +51,13 @@ GitHub'ga yuklanganda sayt (`pages.yml`) va APK (`android.yml`) avtomatik yig'il
 - Hisoblagich IP, cookie yoki kiritilgan sonlarni saqlamaydi — faqat kun, sahifa va manba bo'yicha yig'indi
 - Havolaga `?from=guruh1` qo'shilsa, statistikada `havola:guruh1` bo'lib chiqadi
 
+- Kabinet: `functions/api/cabinet.js` (kirish, firmalar), `src/components/Cabinet.jsx`; umumiy qoidalar `src/lib/firms.js`
+- Telegram bot: `bot/` — alohida Cloudflare Worker (`hisobla-bot`), Durable Object budilnigi bilan har 5 daqiqada ishlaydi (tekshirish: `/holat`), eslatmani 9:00 dan keyin yuboradi.
+  Token kiritilgach bot o'zini o'zi ulaydi, kabinet saytda shundan keyin ko'rinadi
+
 ```bash
+npx wrangler secret put BOT_TOKEN -c bot/wrangler.toml   # @BotFather bergan token
+npx wrangler deploy -c bot/wrangler.toml                 # botni yangilash
 npm run stat                                        # tashriflar va ro'yxat
 npx wrangler d1 migrations apply hisobla --remote   # yangi migratsiyani qo'llash
 npm run build && npx wrangler pages dev             # API bilan mahalliy sinov

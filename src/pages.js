@@ -43,6 +43,7 @@ export const pagePath = key => (PAGES[key].slug ? `${PAGES[key].slug}/` : "");
 export function routeFrom(pathname, hash, base) {
   const h = hash.replace(/^#/, "");
   if (h === "practice") return { page: "fractions", tab: "practice" };
+  if (/^kod-/i.test(h)) return { page: "business" }; // Telegram botdan kirish havolasi
   if (Object.hasOwn(PAGES, h)) return { page: h };
   // "#kredit" — oflayn holatda service worker shunday yo'naltiradi
   const slug = h || (pathname.startsWith(base) ? pathname.slice(base.length) : "").replace(/\/?(index\.html)?$/, "");

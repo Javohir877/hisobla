@@ -2092,3 +2092,20 @@ a.nav-item { text-decoration: none; }
 .biz-form .math-error { margin: 0; }
 .biz-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 @media (max-width: 800px) { .biz-features { grid-template-columns: 1fr; } }
+
+/* Kabinet */
+.cab-bot { display: grid; place-items: center; text-align: center; text-decoration: none; }
+.cab-firms { display: grid; margin: 0 0 14px; padding: 0; list-style: none; }
+.cab-firms:empty { display: none; }
+.cab-firms li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: 11px 0; border-bottom: 1px solid var(--border); }
+.cab-firms li > div { display: grid; flex: 1 1 200px; gap: 3px; min-width: 0; }
+.cab-firms strong { overflow-wrap: anywhere; color: var(--ink); font-size: 14px; }
+.cab-firms span { color: var(--ink-3); font-size: 12px; line-height: 1.45; }
+.cab-firms .text-button, .cab-actions .text-button { padding: 8px 0; font-size: 12.5px; }
+.text-button.danger { color: var(--danger); }
+.cab-taxes { display: grid; gap: 11px; margin: 0; padding: 0; border: 0; }
+.cab-taxes legend { padding: 0 0 8px; color: var(--ink-2); font-size: 12px; font-weight: 600; }
+.cab-presets, .cab-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.cab-edit { padding-top: 4px; }
+@media (max-width: 800px) { .cab-firms li > div { flex-basis: 100%; } }
+.cab-firms + .cab-edit { padding-top: 0; }

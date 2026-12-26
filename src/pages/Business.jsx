@@ -1,15 +1,16 @@
-/* "Hisobla Biznes": hali tayyor emas — qiziqqanlarni ro'yxatga olamiz, narxga munosabatni bilamiz */
-import { useState } from "react";
+/* "Hisobla Biznes": bot ulangan bo'lsa — bepul sinov kabineti; pullik versiya uchun ro'yxat, narxga munosabatni bilamiz */
+import { useEffect, useState } from "react";
 import { useStored } from "../lib/storage.js";
 import { post, SOURCE } from "../lib/track.js";
 import { useApp } from "../context.js";
 import { Card, Segmented, SelectField } from "../components/Form.jsx";
 import { Icon } from "../components/Layout.jsx";
+import Cabinet from "../components/Cabinet.jsx";
 
 const FEATURES = [
   ["taxcal", "Telegram'da eslatma", "Soliq muddatidan 3 kun va 1 kun oldin xabar keladi. Saytni ochish shart emas."],
   ["business", "Hamma firmalar bitta ro'yxatda", "Har bir mijozingizning soliq turi va muddatlari alohida, umumiy kalendar bitta."],
-  ["salary", "Tayyor oylik hisobi", "Xodimlar bo'yicha JShDS, INPS va ijtimoiy soliq — Excel yoki PDF'da, logotipingiz bilan."]
+  ["salary", "Tayyor oylik hisobi — tez orada", "Xodimlar bo'yicha JShDS, INPS va ijtimoiy soliq — Excel yoki PDF'da, logotipingiz bilan."]
 ];
 const EMPTY = { contact: "", name: "", role: "buxgalter", firms: "1", pay: "", consent: false, website: "" };
 
@@ -17,6 +18,11 @@ export default function Business() {
   const { toast } = useApp();
   const [form, setForm] = useState(EMPTY);
   const [joined, setJoined] = useStored("hisobla-biznes", { token: "", contact: "" });
+  // Bot ulanganini serverdan bilamiz; oxirgi javob saqlanadi — sahifa internetsiz ham o'zgarib qolmaydi
+  const [service, setService] = useStored("hisobla-bot", { name: "" });
+  useEffect(() => {
+    post("cabinet", { action: "status" }).then(r => (r.ok ? r.json() : null)).then(s => s && setService({ name: s.bot || "" })).catch(() => {});
+  }, [setService]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const set = patch => { setForm(f => ({ ...f, ...patch })); setError(""); };
@@ -51,10 +57,12 @@ export default function Business() {
   return (
     <div className="finance-stack">
       <Card className="biz-hero">
-        <span className="next-label">Tayyorlanmoqda</span>
+        <span className="next-label">{service.name ? "Bepul sinov" : "Tayyorlanmoqda"}</span>
         <h2>Soliq muddatini o'tkazib yubormang</h2>
         <p>Hisobla Biznes muddatlarni kuzatib, sizga Telegram orqali eslatadi. Bir nechta firma yuritadigan buxgalterlar va tadbirkorlar uchun.</p>
       </Card>
+
+      {service.name && <Cabinet bot={service.name} />}
 
       <div className="biz-features">
         {FEATURES.map(([icon, title, text]) => (
@@ -73,8 +81,8 @@ export default function Business() {
           {error && <div className="math-error" role="alert">{error}</div>}
         </Card>
       ) : (
-        <Card title="Birinchilardan bo'ling" label="Hozir to'lov yo'q"
-          intro="Kontaktingizni qoldiring — ishga tushganda xabar beramiz. Rejadagi narx: oyiga 40 000 so'm. Kalkulyatorlar bepul qoladi.">
+        <Card title={service.name ? "Pullik versiyani kutyapsizmi?" : "Birinchilardan bo'ling"} label="Hozir to'lov yo'q"
+          intro="Kontaktingizni qoldiring — to'liq versiya ishga tushganda xabar beramiz. Rejadagi narx: oyiga 40 000 so'm. Kalkulyatorlar bepul qoladi.">
           <form className="biz-form" onSubmit={submit} noValidate>
             <div className="form-grid">
               <div className="field">

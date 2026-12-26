@@ -48,3 +48,22 @@ export function parseLead(b) {
   if (!ROLES.includes(b.role) || !FIRMS.includes(b.firms) || !PAY.includes(b.pay)) return { error: "Barcha savollarga javob bering." };
   return { lead: { contact, name: String(b.name ?? "").trim().slice(0, 60), role: b.role, firms: b.firms, pay: b.pay, source: cleanSource(b.source) } };
 }
+
+/* ---------- Kabinet: kirish kodi va seanslar ---------- */
+export async function sha256(text) {
+  const bytes = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)));
+  return [...bytes].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+/* 8 belgi, 32 xil harf/raqam (0/O va 1/I yo'q): 10 daqiqada topib bo'lmaydi */
+const CODE_CHARS = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+export const newCode = () => [...crypto.getRandomValues(new Uint8Array(8))].map(b => CODE_CHARS[b & 31]).join("");
+export const newToken = () => [...crypto.getRandomValues(new Uint8Array(32))].map(b => b.toString(16).padStart(2, "0")).join("");
+export const cleanCode = text => String(text ?? "").toUpperCase().replace(/[\s-]/g, "");
+export const later = ms => new Date(Date.now() + ms).toISOString();
+
+/* Toshkentdagi bugungi kun — vaqt mintaqasidan qat'i nazar mahalliy Date ko'rinishida */
+export function tashkentDate(now = Date.now()) {
+  const [y, m, d] = dayKey(now).split("-").map(Number);
+  return new Date(y, m - 1, d);
+}

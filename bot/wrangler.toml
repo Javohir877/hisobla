@@ -1,0 +1,28 @@
+# Telegram bot: kirish kodi va soliq eslatmalari. Sayt bilan bitta D1 bazasidan foydalanadi.
+# Token: npx wrangler secret put BOT_TOKEN -c bot/wrangler.toml   (faylga hech qachon yozilmaydi)
+name = "hisobla-bot"
+main = "index.js"
+compatibility_date = "2026-06-01"
+workers_dev = true
+preview_urls = false
+
+# Har 5 daqiqalik ish: cron emas (bepul tarifda hisobga 5 ta, hammasi band), Durable Object budilnigi
+[[durable_objects.bindings]]
+name = "CLOCK"
+class_name = "Clock"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Clock"]
+
+[observability]
+enabled = true
+
+[vars]
+SITE_URL = "https://hisobla-uz.pages.dev/"
+WORKER_URL = "https://hisobla-bot.opus-market-api.workers.dev"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "hisobla"
+database_id = "673a463c-5abb-4bf5-b82c-616aaf153a9b"
