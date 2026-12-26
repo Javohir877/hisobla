@@ -56,8 +56,8 @@ GitHub'ga yuklanganda sayt (`pages.yml`) va APK (`android.yml`) avtomatik yig'il
   Token kiritilgach bot o'zini o'zi ulaydi, kabinet saytda shundan keyin ko'rinadi
 
 ```bash
-npx wrangler secret put BOT_TOKEN -c bot/wrangler.toml   # @BotFather bergan token
-npx wrangler deploy -c bot/wrangler.toml                 # botni yangilash
+npm run bot:token                                    # @BotFather bergan token
+npm run bot:deploy                                   # botni yangilash
 npm run stat                                        # tashriflar va ro'yxat
 npx wrangler d1 migrations apply hisobla --remote   # yangi migratsiyani qo'llash
 npm run build && npx wrangler pages dev             # API bilan mahalliy sinov

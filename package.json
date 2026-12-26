@@ -7,6 +7,8 @@
     "dev": "vite",
     "build": "vite build && node scripts/pages.mjs",
     "stat": "node scripts/stat.mjs",
+    "bot:token": "npx --yes wrangler@4 secret put BOT_TOKEN -c bot/wrangler.toml",
+    "bot:deploy": "npx --yes wrangler@4 deploy -c bot/wrangler.toml",
     "preview": "vite preview",
     "test": "node --test \"tests/**/*.test.js\""
   },

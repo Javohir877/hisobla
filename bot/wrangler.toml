@@ -1,5 +1,5 @@
 # Telegram bot: kirish kodi va soliq eslatmalari. Sayt bilan bitta D1 bazasidan foydalanadi.
-# Token: npx wrangler secret put BOT_TOKEN -c bot/wrangler.toml   (faylga hech qachon yozilmaydi)
+# Token: npm run bot:token   (faylga hech qachon yozilmaydi)
 name = "hisobla-bot"
 main = "index.js"
 compatibility_date = "2026-06-01"
